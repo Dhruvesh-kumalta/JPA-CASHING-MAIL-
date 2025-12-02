@@ -2,6 +2,9 @@ package com.student.in.service;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.student.in.entity.Student;
@@ -14,12 +17,15 @@ public class StudentServiceImpl implements StudentService {
     private StudentRepository repo;
 
     @Override
+    @CachePut(value = "students", key = "#result.id")
     public Student saveStudent(Student student) {
         return repo.save(student);
     }
 
     @Override
+    @Cacheable(value = "students", key = "#id")
     public Student getStudentById(Long id) {
+    	System.err.println("GET DATA FROM DATABASE");
         return repo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
     }
@@ -30,6 +36,7 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    @CachePut(value = "students", key = "#id")
     public Student updateStudent(Long id, Student student) {
         Student old = getStudentById(id);
 
@@ -43,6 +50,7 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    @CacheEvict(value = "students", key = "#id")
     public String deleteStudent(Long id) {
         repo.deleteById(id);
         return "Student deleted with id " + id;
