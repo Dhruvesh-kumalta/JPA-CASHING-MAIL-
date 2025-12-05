@@ -1,17 +1,19 @@
 package com.student.in.service;
 
 import java.util.List;
-import com.student.in.entity.Student;
+import com.student.in.entity.Admin;
 
 public interface StudentService {
 
-    Student saveStudent(Student student);
+    Admin saveStudent(Admin student);
 
-    Student getStudentById(Long id);
+    Admin getStudentById(Long id);
 
-    List<Student> getAllStudents();
+    List<Admin> getAllStudents();
 
-    Student updateStudent(Long id, Student student);
+    Admin updateStudent(Long id, Admin student);
 
     String deleteStudent(Long id);
+    
+  
 }

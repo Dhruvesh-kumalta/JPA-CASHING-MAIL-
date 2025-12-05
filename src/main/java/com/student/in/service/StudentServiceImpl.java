@@ -7,7 +7,7 @@ import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
-import com.student.in.entity.Student;
+import com.student.in.entity.Admin;
 import com.student.in.repository.StudentRepository;
 
 @Service
@@ -18,27 +18,27 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     @CachePut(value = "students", key = "#result.id")
-    public Student saveStudent(Student student) {
+    public Admin saveStudent(Admin student) {
         return repo.save(student);
     }
 
     @Override
     @Cacheable(value = "students", key = "#id")
-    public Student getStudentById(Long id) {
+    public Admin getStudentById(Long id) {
     	System.err.println("GET DATA FROM DATABASE");
         return repo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
     }
 
     @Override
-    public List<Student> getAllStudents() {
+    public List<Admin> getAllStudents() {
         return repo.findAll();
     }
 
     @Override
     @CachePut(value = "students", key = "#id")
-    public Student updateStudent(Long id, Student student) {
-        Student old = getStudentById(id);
+    public Admin updateStudent(Long id, Admin student) {
+        Admin old = getStudentById(id);
 
         old.setName(student.getName());
         old.setRoll(student.getRoll());
